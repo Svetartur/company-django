@@ -58,17 +58,35 @@ class SectionView(View):
         "contacts": ("Контакты", "Свяжитесь с нами удобным способом."),
         "contact": ("Контакты", "Свяжитесь с нами удобным способом."),
     }
+    subsections = {
+        "news": ["События", "Объявления", "Пресс-релизы"],
+        "management": ["Директор", "Отделы", "Сотрудники"],
+        "about": ["История компании", "Наша миссия", "Преимущества"],
+        "contacts": ["Адрес", "Телефоны", "Обратная связь"],
+        "contact": ["Адрес", "Телефоны", "Обратная связь"],
+    }
 
     def get(self, request, name=""):
-        title, description = self.sections.get(name, ("Раздел компании", "Информация этого раздела."))
+        main_name = name.split("/")[0]
+        title, description = self.sections.get(main_name, ("Раздел компании", "Информация этого раздела."))
+        if "/" in name:
+            subsection = name.split("/", 1)[1].replace("-", " ").replace("/", " / ")
+            title = subsection.capitalize()
+            description = "Подробная информация раздела " + subsection + "."
         items = []
-        if name == "news":
+        if main_name == "news":
             items = News.objects.filter(is_published=True)
-        elif name == "management":
+        elif main_name == "management":
             items = Employee.objects.all()
-        elif name in ("contacts", "contact"):
+        elif main_name in ("contacts", "contact"):
             items = Department.objects.all()
-        return render(request, "section.html", {"title": title, "description": description, "items": items, "section": name})
+        return render(request, "section.html", {
+            "title": title,
+            "description": description,
+            "items": items,
+            "section": main_name,
+            "subsections": self.subsections.get(main_name, [])
+        })
 
 
 def contact_send(request):
