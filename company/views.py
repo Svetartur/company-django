@@ -1,4 +1,5 @@
 from django.shortcuts import render, redirect
+from django.views import View
 from django.core.paginator import Paginator
 from django.http import JsonResponse
 from .models import News, Service, Employee, Department, ContactMessage
@@ -44,13 +45,12 @@ def logout_view(request):
 def home(request):
     if not request.session.get("user_login"):
         return redirect("login")
-    services = Service.objects.filter(is_available=True)
-    paginator = Paginator(services, 24)
+    paginator = Paginator(Service.objects.filter(is_available=True), 24)
     page = paginator.get_page(request.GET.get("page"))
-    return render(request, "home.html", {"page": page, "login": request.session["user_login"]})
+    return render(request, "home.html", {"page": page})
 
 
-def section(request, name=""):
+class SectionView(View):
     sections = {
         "news": ("Новости", "Последние новости компании и важные события."),
         "management": ("Руководство", "Команда, которая координирует работу компании."),
@@ -58,15 +58,17 @@ def section(request, name=""):
         "contacts": ("Контакты", "Свяжитесь с нами удобным способом."),
         "contact": ("Контакты", "Свяжитесь с нами удобным способом."),
     }
-    title, description = sections.get(name, ("Раздел компании", "Информация этого раздела."))
-    items = []
-    if name == "news":
-        items = News.objects.filter(is_published=True)
-    elif name == "management":
-        items = Employee.objects.all()
-    elif name in ("contacts", "contact"):
-        items = Department.objects.all()
-    return render(request, "section.html", {"title": title, "description": description, "items": items, "section": name})
+
+    def get(self, request, name=""):
+        title, description = self.sections.get(name, ("Раздел компании", "Информация этого раздела."))
+        items = []
+        if name == "news":
+            items = News.objects.filter(is_published=True)
+        elif name == "management":
+            items = Employee.objects.all()
+        elif name in ("contacts", "contact"):
+            items = Department.objects.all()
+        return render(request, "section.html", {"title": title, "description": description, "items": items, "section": name})
 
 
 def contact_send(request):
@@ -77,7 +79,7 @@ def contact_send(request):
             subject=request.POST.get("subject", ""),
             message=request.POST.get("message", "")
         )
-    return redirect("section", name="contacts")
+    return redirect("contacts")
 
 
 def api_services(request):
