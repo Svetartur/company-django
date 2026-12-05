@@ -26,6 +26,10 @@
     {% if item.text %}<p>{{ item.text }}</p>{% endif %}
 </article>
 {% empty %}
+{% if not section == "contacts" and not section == "contact" and not subsections %}
+<div class="card">Пока здесь нет записей. Добавьте их через административную панель.</div>
+{% endif %}
+{% endfor %}
 {% if section == "contacts" or section == "contact" %}
 <div class="card">
     <h2>Напишите нам</h2>
@@ -37,8 +41,5 @@
         <button class="button">Отправить</button>
     </form>
 </div>
-{% elif not subsections %}
-<div class="card">Пока здесь нет записей. Добавьте их через административную панель.</div>
 {% endif %}
-{% endfor %}
 {% endblock %}
