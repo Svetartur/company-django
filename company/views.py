@@ -30,7 +30,7 @@ def register_view(request):
         elif password != confirm:
             error = "Пароли не совпадают"
         elif not register_user(login, email, password):
-            error = "Такой логин уже занят"
+            error = "Такой логин или email уже используются"
         else:
             request.session["user_login"] = login
             return redirect("home")
