@@ -1,7 +1,7 @@
 users = {}
 
 def register_user(login, email, password):
-    if login in users:
+    if login in users or any(user["email"].lower() == email.lower() for user in users.values()):
         return False
     users[login] = {"email": email, "password": password}
     return True
