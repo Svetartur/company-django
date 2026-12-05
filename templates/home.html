@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Главная{% endblock %}
+{% block content %}
+<section class="card">
+    <h1>Добро пожаловать в нашу компанию</h1>
+    <p>Мы помогаем решать задачи бизнеса и предлагаем понятные услуги.</p>
+    <a class="button" href="/about/">Узнать о нас</a>
+</section>
+<h2>Наши услуги</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px">
+{% for service in page %}
+    <article class="card">
+        <h3>{{ service.name }}</h3>
+        <p>{{ service.description }}</p>
+        <strong>{{ service.price }} грн</strong>
+        <p>{{ service.duration }}</p>
+    </article>
+{% empty %}
+    <div class="card">Пока услуги не добавлены. Их можно добавить через админ-панель.</div>
+{% endfor %}
+</div>
+<div style="display:flex;gap:15px;align-items:center;margin:25px 0">
+    {% if page.has_previous %}<a class="button" href="?page={{ page.previous_page_number }}">Назад</a>{% endif %}
+    <span>Страница {{ page.number }} из {{ page.paginator.num_pages }}</span>
+    {% if page.has_next %}<a class="button" href="?page={{ page.next_page_number }}">Далее</a>{% endif %}
+</div>
+{% endblock %}
