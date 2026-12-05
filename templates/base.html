@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Моя компания{% endblock %}</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Arial, sans-serif; color: #263746; background: #f3f5f7; }
+        header { background: #203746; color: white; padding: 18px 7%; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+        header a { color: white; text-decoration: none; margin-right: 16px; }
+        nav { display: flex; flex-wrap: wrap; gap: 12px; }
+        main { width: min(1100px, 90%); margin: 35px auto; min-height: 65vh; }
+        .card { background: white; padding: 24px; border-radius: 12px; margin: 15px 0; box-shadow: 0 5px 18px #1d35400d; }
+        .button { display: inline-block; background: #246b75; color: white; padding: 11px 17px; border: 0; border-radius: 7px; text-decoration: none; cursor: pointer; }
+        input, textarea { width: 100%; padding: 11px; margin: 7px 0 15px; border: 1px solid #ccd4da; border-radius: 6px; }
+        footer { padding: 25px 7%; color: #60717c; }
+    </style>
+</head>
+<body>
+<header>
+    <a href="/" style="font-size:22px;font-weight:bold">Моя компания</a>
+    <nav>
+        <a href="/">Главная</a><a href="/news/">Новости</a><a href="/management/">Руководство</a><a href="/about/">О нас</a><a href="/contacts/">Контакты</a>
+    </nav>
+    {% if request.session.user_login %}
+    <span>Добрый день, {{ request.session.user_login }}! <a href="/logout/">Выйти</a></span>
+    {% endif %}
+</header>
+<main>{% block content %}{% endblock %}</main>
+<footer>© Моя компания</footer>
+</body>
+</html>
