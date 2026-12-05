@@ -8,6 +8,16 @@
     <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1000" alt="Офис компании" style="width:100%;max-height:300px;object-fit:cover;border-radius:10px">
     {% endif %}
 </section>
+{% if subsections %}
+<section class="card">
+    <h2>Разделы</h2>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+    {% for subsection in subsections %}
+        <a class="button" href="/{{ section }}/{{ subsection|slugify }}/">{{ subsection }}</a>
+    {% endfor %}
+    </div>
+</section>
+{% endif %}
 {% for item in items %}
 <article class="card">
     {% if item.title %}<h2>{{ item.title }}</h2>{% endif %}
@@ -27,7 +37,7 @@
         <button class="button">Отправить</button>
     </form>
 </div>
-{% else %}
+{% elif not subsections %}
 <div class="card">Пока здесь нет записей. Добавьте их через административную панель.</div>
 {% endif %}
 {% endfor %}
