@@ -67,6 +67,7 @@ class SectionView(View):
     }
 
     def get(self, request, name=""):
+        name = name or getattr(self, "name", "")
         main_name = name.split("/")[0]
         title, description = self.sections.get(main_name, ("Раздел компании", "Информация этого раздела."))
         if "/" in name:
