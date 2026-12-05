@@ -1,6 +1,11 @@
 from django.contrib import admin
 from .models import Department, Employee, News, Service, ContactMessage
 
+admin.site.site_header = "Администрирование компании"
+admin.site.site_title = "Панель управления"
+admin.site.index_title = "Управление данными компании"
+
+
 @admin.register(Department)
 class DepartmentAdmin(admin.ModelAdmin):
     list_display = ("name", "manager", "phone", "created_at")
@@ -25,6 +30,7 @@ class NewsAdmin(admin.ModelAdmin):
 class ServiceAdmin(admin.ModelAdmin):
     list_display = ("name", "price", "duration", "is_available")
     list_filter = ("is_available",)
+    search_fields = ("name",)
 
 
 @admin.register(ContactMessage)
